@@ -1,0 +1,61 @@
+/* ===== Fonts ===== */
+@font-face {
+  font-family: 'LEMONMILK';
+  src: url('../fonts/LEMONMILK-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'LEMONMILK';
+  src: url('../fonts/LEMONMILK-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Coolvetica';
+  src: url('../fonts/Coolvetica-Rg.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===== Base ===== */
+:root {
+  --ink: #12231e; --ink2: #1b332c; --stone: #e8eeeb; --paper: #f8faf9;
+  --bronze: #3c6158; --bronze-d: #2c4a42; --sage: #a8cabd; --sage-l: #d3e4dc;
+  --line: rgba(18,35,30,.15);
+  --ff-d: 'LEMONMILK', sans-serif;   /* headings */
+  --ff-b: 'Coolvetica', sans-serif;  /* body text */
+  --r: 6px; --ease: cubic-bezier(.2,.7,.2,1);
+}
+*, *::before, *::after { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 80px }
+body { margin: 0; font-family: var(--ff-b); font-weight: 400; font-size: .97rem; line-height: 1.65; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; font-synthesis: none }
+img { max-width: 100%; display: block }
+a { color: inherit }
+button, input, textarea { font: inherit }
+
+h1, h2, h3 { font-family: var(--ff-d); font-weight: 400; line-height: 1.08; margin: 0 0 .5em; letter-spacing: -.01em }
+h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem) }
+h2 { font-size: clamp(1.7rem, 3.3vw, 2.6rem) }
+h3 { font-size: 1.3rem }
+p { margin: 0 0 1em; max-width: 62ch }
+
+.container { width: min(1180px, 100% - 2.5rem); margin-inline: auto }
+.section { padding: clamp(4rem, 9vw, 8rem) 0 }
+
+.btn { display: inline-block; padding: .9rem 1.7rem; background: var(--bronze); color: #fff; text-decoration: none; font-weight: 500; border: 1px solid var(--bronze); border-radius: var(--r); cursor: pointer; transition: background .25s, transform .25s var(--ease) }
+.btn:hover { background: var(--bronze-d); transform: translateY(-2px) }
+.btn-ghost { background: transparent; color: inherit; border-color: currentColor }
+.btn-ghost:hover { background: rgba(255,255,255,.1) }
+.btn-sm { padding: .55rem 1.1rem; font-size: .95rem }
+:focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease) }
+.reveal.in { opacity: 1; transform: none }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto }
+  .reveal { opacity: 1; transform: none }
+}
